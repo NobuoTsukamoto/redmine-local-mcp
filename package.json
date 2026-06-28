@@ -1,0 +1,42 @@
+{
+  "name": "redmine-local-mcp",
+  "version": "0.1.0",
+  "description": "Local stdio MCP server for Redmine REST API access.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "mcp",
+    "redmine",
+    "model-context-protocol"
+  ],
+  "bin": {
+    "redmine-local-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "docs",
+    ".env.example",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "prepack": "npm run build",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.9"
+  },
+  "engines": {
+    "node": ">=20.10"
+  }
+}

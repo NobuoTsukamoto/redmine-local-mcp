@@ -62,6 +62,33 @@ copilot mcp add redmine \
   -- node /path/to/redmine-local-mcp/dist/index.js
 ```
 
+## Agent Skill
+
+Redmine MCP の使い方や安全ルールをまとめた Agent Skill を同梱しています。
+このリポジトリでは Skill の原本だけを管理し、使う環境のユーザープロファイルへ手動でコピーします。
+
+Skill 本体:
+
+```text
+agent-skills/redmine-workflows/SKILL.md
+```
+
+GitHub Copilot の個人用 Skill として使う場合のコピー例:
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.copilot\skills\redmine-workflows"
+Copy-Item -Recurse -Force .\agent-skills\redmine-workflows\* "$env:USERPROFILE\.copilot\skills\redmine-workflows\"
+```
+
+`.agents` 配下で Skill を管理する環境では、コピー先を次のように置き換えます。
+
+```powershell
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills\redmine-workflows"
+Copy-Item -Recurse -Force .\agent-skills\redmine-workflows\* "$env:USERPROFILE\.agents\skills\redmine-workflows\"
+```
+
+この Skill には API キーや Redmine URL は含めません。接続情報は MCP クライアント設定の環境変数で渡してください。
+
 ## 提供ツール
 
 - `list_projects`: プロジェクト一覧を取得します。
@@ -130,6 +157,7 @@ npm test
 
 - `.env` が Git 管理対象になっていないことを確認する。
 - README 内の `<owner>` と `/path/to/redmine-local-mcp` を公開先に合わせる。
+- Agent Skill に実 Redmine の URL、API キー、社内固有の非公開ルールが含まれていないことを確認する。
 - 実 Redmine の URL、API キー、社内プロジェクト名が含まれていないことを確認する。
 - `npm run typecheck`、`npm run build`、`npm test` が通ることを確認する。
 

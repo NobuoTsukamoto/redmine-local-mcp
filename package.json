@@ -13,6 +13,7 @@
     "redmine-local-mcp": "./dist/index.js"
   },
   "files": [
+    "agent-skills",
     "dist",
     "docs",
     ".env.example",
